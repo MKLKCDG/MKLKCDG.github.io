@@ -1,0 +1,21 @@
+# Uygulama tanımları.
+# Anahtar (key) her CVE dosyasının front matter'ındaki "app" alanıyla eşleşir.
+# Gruplar burada tanımlandıkları SIRADA gösterilir.
+#
+# Yeni bir uygulama eklemek için aşağıdaki bloğu kopyalayıp doldur:
+#
+# gitea:
+#   name: Gitea
+#   description: "Gitea'da keşfettiğim güvenlik açıkları..."
+
+cubecart:
+  name: CubeCart
+  description: >-
+    CubeCart e-ticaret platformunda keşfettiğim 7 güvenlik açığı, atanan CVE
+    kodlarıyla birlikte cve.org ve GitHub Advisory listelerinde yerlerini aldılar.
+
+openemr:
+  name: OpenEMR
+  description: >-
+    OpenEMR açık kaynak sağlık bilgi sistemi (EHR/EMR) üzerinde keşfettiğim
+    güvenlik açıkları.

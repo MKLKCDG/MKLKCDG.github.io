@@ -1,0 +1,62 @@
+---
+layout: default
+---
+
+<article id="cve-detail" class="section visible" style="padding-top: 100px;">
+  <div class="container">
+    {% assign app = site.data.apps[page.app] %}
+
+    <a href="/#cve" class="cve-back">&larr; Tüm CVE'ler</a>
+
+    <div class="cve-detail-header">
+      <div class="cve-id">{{ page.cve_id }}</div>
+      <h1 class="cve-detail-title">{{ page.title }}</h1>
+      <div class="cve-severity severity-{{ page.severity | downcase }}">{{ page.severity }}</div>
+    </div>
+
+    <div class="cve-detail-meta">
+      {% if app %}
+      <div class="cve-meta-item">
+        <span class="cve-meta-label">Uygulama</span>
+        <span class="cve-meta-value">{{ app.name }}</span>
+      </div>
+      {% endif %}
+
+      {% if page.cvss %}
+      <div class="cve-meta-item">
+        <span class="cve-meta-label">CVSS</span>
+        <span class="cve-meta-value">{{ page.cvss }}{% if page.cvss_vector %} <span class="cve-vector">{{ page.cvss_vector }}</span>{% endif %}</span>
+      </div>
+      {% endif %}
+
+      {% if page.affected %}
+      <div class="cve-meta-item">
+        <span class="cve-meta-label">Etkilenen Sürüm</span>
+        <span class="cve-meta-value">{{ page.affected | escape }}</span>
+      </div>
+      {% endif %}
+
+      {% if page.date %}
+      <div class="cve-meta-item">
+        <span class="cve-meta-label">Tarih</span>
+        <span class="cve-meta-value">{{ page.date | date: "%d.%m.%Y" }}</span>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="cve-detail-body">
+      {{ content }}
+    </div>
+
+    {% if page.references %}
+    <div class="cve-references">
+      <h3>Referanslar</h3>
+      <ul>
+        {% for ref in page.references %}
+        <li><a href="{{ ref.url }}" target="_blank" rel="noopener">{{ ref.name }} &rarr;</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</article>

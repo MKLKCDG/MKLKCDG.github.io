@@ -18,10 +18,24 @@ social:
 exclude:
   - LICENSE
   - README.md
+  - docs
+  - docker-compose.yml
 
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+
+collections:
+  cves:
+    output: true
+    permalink: /cve/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: cves
+    values:
+      layout: cve
 
 whitelist:
   - jekyll-sitemap

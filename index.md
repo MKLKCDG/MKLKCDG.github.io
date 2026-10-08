@@ -120,61 +120,34 @@ title: Home
 <section class="section cve-section" id="cve">
   <div class="container">
     <h2 class="section-title"><span class="accent">&gt;</span> CVE Bulguları</h2>
-    <p class="section-desc">
-      CubeCart platformunda keşfettiğim 7 güvenlik açığı, atanan CVE kodlarıyla birlikte 
-      cve.org ve GitHub Advisory listelerinde yerlerini aldılar.
-    </p>
-    <div class="cve-grid">
-      <div class="cve-card">
-        <div class="cve-number">#01</div>
-        <div class="cve-id">CVE-2026-54642</div>
-        <div class="cve-title">CSRF Protection Missing</div>
-        <div class="cve-severity severity-medium">Medium</div>
-        <a href="#" class="cve-link">Detay &rarr;</a>
+
+    {% assign all_cves = site.cves | sort: 'cve_id' %}
+    {% for app in site.data.apps %}
+      {% assign app_cves = all_cves | where: 'app', app[0] %}
+      {% if app_cves.size > 0 %}
+      <div class="cve-app">
+        <div class="cve-app-header">
+          <h3 class="cve-app-name">{{ app[1].name }}</h3>
+          <span class="cve-app-count">{{ app_cves.size }} CVE</span>
+        </div>
+        {% if app[1].description %}
+        <p class="cve-app-desc">{{ app[1].description }}</p>
+        {% endif %}
+        <div class="cve-grid">
+          {% for cve in app_cves %}
+          <a class="cve-card" href="{{ cve.url | relative_url }}">
+            <div class="cve-number">#{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div>
+            <div class="cve-id">{{ cve.cve_id }}</div>
+            <div class="cve-title">{{ cve.title }}</div>
+            <div class="cve-severity severity-{{ cve.severity | downcase }}">{{ cve.severity }}</div>
+            {% if cve.cvss %}<div class="cve-cvss">CVSS {{ cve.cvss }}</div>{% endif %}
+            <span class="cve-link">Detay &rarr;</span>
+          </a>
+          {% endfor %}
+        </div>
       </div>
-      <div class="cve-card">
-        <div class="cve-number">#02</div>
-        <div class="cve-id">CVE-2026-54647</div>
-        <div class="cve-title">SQL Injection</div>
-        <div class="cve-severity severity-high">High</div>
-        <a href="#" class="cve-link">Detay &rarr;</a>
-      </div>
-      <div class="cve-card">
-        <div class="cve-number">#03</div>
-        <div class="cve-id">CVE-2026-54646</div>
-        <div class="cve-title">SQL Identifier Injection</div>
-        <div class="cve-severity severity-high">High</div>
-        <a href="#" class="cve-link">Detay &rarr;</a>
-      </div>
-      <div class="cve-card">
-        <div class="cve-number">#04</div>
-        <div class="cve-id">CVE-2026-54645</div>
-        <div class="cve-title">Stored XSS Bypass</div>
-        <div class="cve-severity severity-critical">Critical</div>
-        <a href="#" class="cve-link">Detay &rarr;</a>
-      </div>
-      <div class="cve-card">
-        <div class="cve-number">#05</div>
-        <div class="cve-id">CVE-2026-54648</div>
-        <div class="cve-title">Missing Auth Check</div>
-        <div class="cve-severity severity-high">High</div>
-        <a href="#" class="cve-link">Detay &rarr;</a>
-      </div>
-      <div class="cve-card">
-        <div class="cve-number">#06</div>
-        <div class="cve-id">CVE-2026-54644</div>
-        <div class="cve-title">Anchor Tag XSS</div>
-        <div class="cve-severity severity-medium">Medium</div>
-        <a href="#" class="cve-link">Detay &rarr;</a>
-      </div>
-      <div class="cve-card">
-        <div class="cve-number">#07</div>
-        <div class="cve-id">CVE-2026-54643</div>
-        <div class="cve-title">Order Note Deletion Auth</div>
-        <div class="cve-severity severity-medium">Medium</div>
-        <a href="#" class="cve-link">Detay &rarr;</a>
-      </div>
-    </div>
+      {% endif %}
+    {% endfor %}
   </div>
 </section>
 
