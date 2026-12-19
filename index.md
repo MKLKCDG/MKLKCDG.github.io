@@ -46,7 +46,7 @@ title: Home
       </p>
       <div class="about-stats">
         <div class="stat">
-          <span class="stat-number">7+</span>
+          <span class="stat-number">{{ site.cves | size }}+</span>
           <span class="stat-label">CVE</span>
         </div>
         <div class="stat">
